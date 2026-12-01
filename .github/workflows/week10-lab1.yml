@@ -36,17 +36,6 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          IMG=ghcr.io/${{ github.repository }}/week10-lab1:${{ github.sha }}
+          IMG=ghcr.io/hoanglinh2k6/hk1_2627_int3505e_2/week10-lab1:${{ github.sha }}
           docker build -t "$IMG" week10/lab1
           docker push "$IMG"
-
-  deploy:
-    needs: publish
-    runs-on: ubuntu-latest
-    steps:
-      - uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.PROD_HOST }}
-          username: ${{ secrets.PROD_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          script: /opt/api/deploy.sh ${{ github.sha }}
